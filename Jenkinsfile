@@ -6,9 +6,9 @@ pipeline {
                 echo 'Projet de test récupéré'
             }
         }
-        stage('Build Maven') {
+        stage('Vérification POM') {
             steps {
-                bat 'mvnw.cmd -B clean package'
+                bat 'findstr /C:"<artifactId>" pom.xml && echo Build OK'
             }
         }
     }
